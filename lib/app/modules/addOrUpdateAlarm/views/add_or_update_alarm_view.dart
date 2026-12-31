@@ -1148,6 +1148,10 @@ class AddOrUpdateAlarmView extends GetView<AddOrUpdateAlarmController> {
                                 isPedometerEnabled:
                                     controller.isPedometerEnabled.value,
                                 numberOfSteps: controller.numberOfSteps.value,
+                                isExerciseChallengeEnabled:
+                                    controller.isExerciseChallengeEnabled.value,
+                                exerciseType: controller.selectedExercise.value,
+                                exerciseReps: controller.exerciseReps.value,
                                 ringtoneName:
                                     controller.customRingtoneName.value,
                                 activityMonitor:
