@@ -192,68 +192,83 @@ const AlarmModelSchema = CollectionSchema(
       name: r'numberOfSteps',
       type: IsarType.long,
     ),
-    r'ownerId': PropertySchema(
+    r'isExerciseChallengeEnabled': PropertySchema(
       id: 35,
+      name: r'isExerciseChallengeEnabled',
+      type: IsarType.bool,
+    ),
+    r'exerciseType': PropertySchema(
+      id: 36,
+      name: r'exerciseType',
+      type: IsarType.string,
+    ),
+    r'exerciseReps': PropertySchema(
+      id: 37,
+      name: r'exerciseReps',
+      type: IsarType.long,
+    ),
+    r'ownerId': PropertySchema(
+      id: 38,
       name: r'ownerId',
       type: IsarType.string,
     ),
     r'ownerName': PropertySchema(
-      id: 36,
+      id: 39,
       name: r'ownerName',
       type: IsarType.string,
     ),
     r'profile': PropertySchema(
-      id: 37,
+      id: 40,
       name: r'profile',
       type: IsarType.string,
     ),
     r'qrValue': PropertySchema(
-      id: 38,
+      id: 41,
       name: r'qrValue',
       type: IsarType.string,
     ),
     r'ringOn': PropertySchema(
-      id: 39,
+      id: 42,
       name: r'ringOn',
       type: IsarType.bool,
     ),
     r'ringtoneName': PropertySchema(
-      id: 40,
+      id: 43,
       name: r'ringtoneName',
       type: IsarType.string,
     ),
     r'shakeTimes': PropertySchema(
-      id: 41,
+      id: 44,
       name: r'shakeTimes',
       type: IsarType.long,
     ),
     r'sharedUserIds': PropertySchema(
-      id: 42,
+      id: 45,
       name: r'sharedUserIds',
       type: IsarType.stringList,
     ),
     r'showMotivationalQuote': PropertySchema(
-      id: 43,
+      id: 46,
       name: r'showMotivationalQuote',
       type: IsarType.bool,
     ),
     r'snoozeDuration': PropertySchema(
-      id: 44,
+      id: 47,
       name: r'snoozeDuration',
       type: IsarType.long,
     ),
     r'volMax': PropertySchema(
-      id: 45,
+      id: 48,
       name: r'volMax',
       type: IsarType.double,
     ),
     r'volMin': PropertySchema(
-      id: 46,
+      id: 49,
       name: r'volMin',
       type: IsarType.double,
     ),
     r'weatherTypes': PropertySchema(
-      id: 47,
+      id: 50,
       name: r'weatherTypes',
       type: IsarType.longList,
     )
@@ -346,34 +361,37 @@ void _alarmModelSerialize(
   writer.writeBool(offsets[17], object.isMathsEnabled);
   writer.writeBool(offsets[18], object.isOneTime);
   writer.writeBool(offsets[19], object.isPedometerEnabled);
-  writer.writeBool(offsets[20], object.isQrEnabled);
-  writer.writeBool(offsets[21], object.isShakeEnabled);
-  writer.writeBool(offsets[22], object.isSharedAlarmEnabled);
-  writer.writeBool(offsets[23], object.isWeatherEnabled);
-  writer.writeString(offsets[24], object.label);
-  writer.writeString(offsets[25], object.lastEditedUserId);
-  writer.writeString(offsets[26], object.location);
-  writer.writeString(offsets[27], object.mainAlarmTime);
-  writer.writeLong(offsets[28], object.mathsDifficulty);
-  writer.writeLong(offsets[29], object.maxSnoozeCount);
-  writer.writeLong(offsets[30], object.minutesSinceMidnight);
-  writer.writeBool(offsets[31], object.mutexLock);
-  writer.writeString(offsets[32], object.note);
-  writer.writeLong(offsets[33], object.numMathsQuestions);
-  writer.writeLong(offsets[34], object.numberOfSteps);
-  writer.writeString(offsets[35], object.ownerId);
-  writer.writeString(offsets[36], object.ownerName);
-  writer.writeString(offsets[37], object.profile);
-  writer.writeString(offsets[38], object.qrValue);
-  writer.writeBool(offsets[39], object.ringOn);
-  writer.writeString(offsets[40], object.ringtoneName);
-  writer.writeLong(offsets[41], object.shakeTimes);
-  writer.writeStringList(offsets[42], object.sharedUserIds);
-  writer.writeBool(offsets[43], object.showMotivationalQuote);
-  writer.writeLong(offsets[44], object.snoozeDuration);
-  writer.writeDouble(offsets[45], object.volMax);
-  writer.writeDouble(offsets[46], object.volMin);
-  writer.writeLongList(offsets[47], object.weatherTypes);
+  writer.writeBool(offsets[20], object.isExerciseChallengeEnabled);
+  writer.writeString(offsets[21], object.exerciseType);
+  writer.writeLong(offsets[22], object.exerciseReps);
+  writer.writeBool(offsets[23], object.isQrEnabled);
+  writer.writeBool(offsets[24], object.isShakeEnabled);
+  writer.writeBool(offsets[25], object.isSharedAlarmEnabled);
+  writer.writeBool(offsets[26], object.isWeatherEnabled);
+  writer.writeString(offsets[27], object.label);
+  writer.writeString(offsets[28], object.lastEditedUserId);
+  writer.writeString(offsets[29], object.location);
+  writer.writeString(offsets[30], object.mainAlarmTime);
+  writer.writeLong(offsets[31], object.mathsDifficulty);
+  writer.writeLong(offsets[32], object.maxSnoozeCount);
+  writer.writeLong(offsets[33], object.minutesSinceMidnight);
+  writer.writeBool(offsets[34], object.mutexLock);
+  writer.writeString(offsets[35], object.note);
+  writer.writeLong(offsets[36], object.numMathsQuestions);
+  writer.writeLong(offsets[37], object.numberOfSteps);
+  writer.writeString(offsets[38], object.ownerId);
+  writer.writeString(offsets[39], object.ownerName);
+  writer.writeString(offsets[40], object.profile);
+  writer.writeString(offsets[41], object.qrValue);
+  writer.writeBool(offsets[42], object.ringOn);
+  writer.writeString(offsets[43], object.ringtoneName);
+  writer.writeLong(offsets[44], object.shakeTimes);
+  writer.writeStringList(offsets[45], object.sharedUserIds);
+  writer.writeBool(offsets[46], object.showMotivationalQuote);
+  writer.writeLong(offsets[47], object.snoozeDuration);
+  writer.writeDouble(offsets[48], object.volMax);
+  writer.writeDouble(offsets[49], object.volMin);
+  writer.writeLongList(offsets[50], object.weatherTypes);
 }
 
 AlarmModel _alarmModelDeserialize(
@@ -402,8 +420,11 @@ AlarmModel _alarmModelDeserialize(
     isMathsEnabled: reader.readBool(offsets[17]),
     isOneTime: reader.readBool(offsets[18]),
     isPedometerEnabled: reader.readBool(offsets[19]),
-    isQrEnabled: reader.readBool(offsets[20]),
-    isShakeEnabled: reader.readBool(offsets[21]),
+    isExerciseChallengeEnabled: reader.readBool(offsets[20]),
+    exerciseType: reader.readString(offsets[21]),
+    exerciseReps: reader.readLong(offsets[22]),
+    isQrEnabled: reader.readBool(offsets[23]),
+    isShakeEnabled: reader.readBool(offsets[24]),
     isSharedAlarmEnabled: reader.readBool(offsets[22]),
     isWeatherEnabled: reader.readBool(offsets[23]),
     label: reader.readString(offsets[24]),
@@ -486,16 +507,18 @@ P _alarmModelDeserializeProp<P>(
     case 20:
       return (reader.readBool(offset)) as P;
     case 21:
-      return (reader.readBool(offset)) as P;
+      return (reader.readString(offset)) as P;
     case 22:
-      return (reader.readBool(offset)) as P;
+      return (reader.readLong(offset)) as P;
     case 23:
       return (reader.readBool(offset)) as P;
     case 24:
-      return (reader.readString(offset)) as P;
+      return (reader.readBool(offset)) as P;
     case 25:
       return (reader.readString(offset)) as P;
     case 26:
+      return (reader.readString(offset)) as P;
+    case 27:
       return (reader.readString(offset)) as P;
     case 27:
       return (reader.readStringOrNull(offset)) as P;
@@ -539,6 +562,12 @@ P _alarmModelDeserializeProp<P>(
       return (reader.readDouble(offset)) as P;
     case 47:
       return (reader.readLongList(offset) ?? []) as P;
+    case 48:
+      return (reader.readBool(offset)) as P;
+    case 49:
+      return (reader.readString(offset)) as P;
+    case 50:
+      return (reader.readLong(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
   }

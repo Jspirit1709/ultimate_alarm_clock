@@ -20,6 +20,9 @@ class ProfileModel {
   late bool isShakeEnabled;
   late bool isQrEnabled;
   late bool isPedometerEnabled;
+  late bool isExerciseChallengeEnabled;
+  late String exerciseType;
+  late int exerciseReps;
   late int intervalToAlarm;
   late bool isActivityEnabled;
   late String location;
@@ -83,6 +86,9 @@ class ProfileModel {
       required this.qrValue,
       required this.isPedometerEnabled,
       required this.numberOfSteps,
+      this.isExerciseChallengeEnabled = false,
+      required this.exerciseType,
+      required this.exerciseReps,
       required this.activityInterval,
       this.offsetDetails = const {},
       required this.label,
@@ -149,6 +155,9 @@ class ProfileModel {
     shakeTimes = documentSnapshot['shakeTimes'];
     isPedometerEnabled = documentSnapshot['isPedometerEnabled'];
     numberOfSteps = documentSnapshot['numberOfSteps'];
+    isExerciseChallengeEnabled = documentSnapshot['isExerciseChallengeEnabled'] ?? false;
+    exerciseType = documentSnapshot['exerciseType'] ?? 'PUSHUP';
+    exerciseReps = documentSnapshot['exerciseReps'] ?? 1;
     ringtoneName = documentSnapshot['ringtoneName'];
     note = documentSnapshot['note'];
     deleteAfterGoesOff = documentSnapshot['deleteAfterGoesOff'];
@@ -203,6 +212,9 @@ class ProfileModel {
     shakeTimes = profileData['shakeTimes'];
     isPedometerEnabled = profileData['isPedometerEnabled'];
     numberOfSteps = profileData['numberOfSteps'];
+    isExerciseChallengeEnabled = profileData['isExerciseChallengeEnabled'] ?? false;
+    exerciseType = profileData['exerciseType'] ?? 'PUSHUP';
+    exerciseReps = profileData['exerciseReps'] ?? 1;
     label = profileData['label'];
     isOneTime = profileData['isOneTime'];
     ringtoneName = profileData['ringtoneName'];
@@ -260,6 +272,9 @@ class ProfileModel {
       'shakeTimes': profileRecord.shakeTimes,
       'isPedometerEnabled': profileRecord.isPedometerEnabled,
       'numberOfSteps': profileRecord.numberOfSteps,
+      'isExerciseChallengeEnabled': profileRecord.isExerciseChallengeEnabled,
+      'exerciseType': profileRecord.exerciseType,
+      'exerciseReps': profileRecord.exerciseReps,
       'snoozeDuration': profileRecord.snoozeDuration,
       'gradient': profileRecord.gradient,
       'ringtoneName': profileRecord.ringtoneName,

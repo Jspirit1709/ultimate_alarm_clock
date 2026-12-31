@@ -93,7 +93,7 @@ class AlarmModel {
       required this.qrValue,
       required this.isPedometerEnabled,
       required this.numberOfSteps,
-      required this.isExerciseChallengeEnabled,
+      this.isExerciseChallengeEnabled = false,
       required this.exerciseType,
       required this.exerciseReps,
       required this.activityInterval,
