@@ -33,6 +33,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
+    namespace 'com.ccextractor.ultimate_alarm_clock'
     compileSdkVersion 34
     ndkVersion flutter.ndkVersion
 
