@@ -277,7 +277,32 @@ class SpanishTranslations extends Translations {
           'Remove Clock': 'Eliminar reloj',
           'Alarm deleted': 'Alarma eliminada',
           'Undo': 'Deshacer',
-          'The alarm has been deleted': 'La alarma ha sido eliminada'
+          'The alarm has been deleted': 'La alarma ha sido eliminada',
+          // Exercise Challenge
+          'Exercise Challenge': 'Desafío de Ejercicio',
+          'exerciseDescription': 'Debes completar ejercicios físicos (flexiones, sentadillas, etc.) detectados por cámara para desactivar la alarma.',
+          'Exercise': 'Ejercicio',
+          'Select exercise type': 'Seleccionar tipo de ejercicio',
+          'Push-ups': 'Flexiones',
+          'Squats': 'Sentadillas',
+          'Sit-ups': 'Abdominales',
+          'Lunges': 'Zancadas',
+          'Jumping Jacks': 'Jumping Jacks',
+          'Plank': 'Plancha',
+          'Repetitions': 'Repeticiones',
+          'repetitions': 'repeticiones',
+          'Do @reps @exercise to stop alarm': 'Haz @reps @exercise para detener la alarma',
+          'Camera permission required': 'Se requiere permiso de cámara',
+          'Camera error': 'Error de cámara',
+          'Good lighting, make sure shoulders, elbows and hands are visible': 'Buena iluminación, asegúrate de que hombros, codos y manos sean visibles',
+          'Face or side view to camera': 'De frente o de lado a la cámara',
+          'Face or side view, feet shoulder-width apart': 'De frente o de lado, pies a la anchura de los hombros',
+          'Side view, lying down, knees bent': 'De lado, tumbado, rodillas dobladas',
+          'Face or side view, long step': 'De frente o de lado, paso largo',
+          'Face view, full body': 'De frente y de cuerpo entero',
+          'Hold for emergency exit (15s)': 'Mantener para salida de emergencia (15s)',
+          'Exercise Challenge View': 'Vista de Desafío de Ejercicio',
+          'Complete the exercise to dismiss': 'Completa el ejercicio para descartar'
         },
       };
 }

@@ -47,6 +47,14 @@ class TimerNotification : BroadcastReceiver() {
 
         }
 
+        if (intent.action == "com.ccextractor.ultimate_alarm_clock.EXERCISE_UNLOCKED") {
+            // Notify Flutter that exercise was completed
+            val flutterIntent = Intent(context, MainActivity::class.java)
+            flutterIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            flutterIntent.putExtra("exercise_completed", true)
+            context.startActivity(flutterIntent)
+        }
+
 
     }
 

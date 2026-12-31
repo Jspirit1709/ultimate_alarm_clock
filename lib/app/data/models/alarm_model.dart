@@ -23,6 +23,7 @@ class AlarmModel {
   late bool isShakeEnabled;
   late bool isQrEnabled;
   late bool isPedometerEnabled;
+  late bool isExerciseChallengeEnabled;
   late int intervalToAlarm;
   late bool isActivityEnabled;
   late String location;
@@ -35,6 +36,8 @@ class AlarmModel {
   late int numMathsQuestions;
   late int mathsDifficulty;
   late String qrValue;
+  late String exerciseType;
+  late int exerciseReps;
   List<String>? sharedUserIds;
   late String ownerId;
   late String ownerName;
@@ -90,6 +93,9 @@ class AlarmModel {
       required this.qrValue,
       required this.isPedometerEnabled,
       required this.numberOfSteps,
+      required this.isExerciseChallengeEnabled,
+      required this.exerciseType,
+      required this.exerciseReps,
       required this.activityInterval,
       this.offsetDetails = const {},
       required this.mainAlarmTime,
@@ -175,6 +181,9 @@ class AlarmModel {
     shakeTimes = _asInt(data['shakeTimes'], 0);
     isPedometerEnabled = _asBool(data['isPedometerEnabled'], false);
     numberOfSteps = _asInt(data['numberOfSteps'], 0);
+    isExerciseChallengeEnabled = _asBool(data['isExerciseChallengeEnabled'], false);
+    exerciseType = _asString(data['exerciseType'], 'PUSHUP');
+    exerciseReps = _asInt(data['exerciseReps'], 1);
     ringtoneName = _asString(data['ringtoneName'], 'Digital Alarm 1');
     note = _asString(data['note'], '');
     deleteAfterGoesOff = _asBool(data['deleteAfterGoesOff'], false);
@@ -216,6 +225,9 @@ class AlarmModel {
       qrValue: map['qrValue'],
       isPedometerEnabled: map['isPedometerEnabled'] == 1,
       numberOfSteps: map['numberOfSteps'],
+      isExerciseChallengeEnabled: map['isExerciseChallengeEnabled'] == 1,
+      exerciseType: map['exerciseType'] ?? 'PUSHUP',
+      exerciseReps: map['exerciseReps'] ?? 1,
       intervalToAlarm: map['intervalToAlarm'],
       isActivityEnabled: map['isActivityEnabled'] == 1,
       sharedUserIds: map['sharedUserIds'] != null
@@ -271,6 +283,9 @@ class AlarmModel {
       'qrValue': qrValue,
       'isPedometerEnabled': isPedometerEnabled ? 1 : 0,
       'numberOfSteps': numberOfSteps,
+      'isExerciseChallengeEnabled': isExerciseChallengeEnabled ? 1 : 0,
+      'exerciseType': exerciseType,
+      'exerciseReps': exerciseReps,
       'intervalToAlarm': intervalToAlarm,
       'isActivityEnabled': isActivityEnabled ? 1 : 0,
       'sharedUserIds': sharedUserIds != null ? jsonEncode(sharedUserIds) : null,
@@ -337,6 +352,9 @@ class AlarmModel {
     shakeTimes = _asInt(data['shakeTimes'], 0);
     isPedometerEnabled = _asBool(data['isPedometerEnabled'], false);
     numberOfSteps = _asInt(data['numberOfSteps'], 0);
+    isExerciseChallengeEnabled = _asBool(data['isExerciseChallengeEnabled'], false);
+    exerciseType = _asString(data['exerciseType'], 'PUSHUP');
+    exerciseReps = _asInt(data['exerciseReps'], 1);
     label = _asString(data['label'], '');
     isOneTime = _asBool(data['isOneTime'], false);
     ringtoneName = _asString(data['ringtoneName'], 'Digital Alarm 1');
@@ -401,6 +419,9 @@ class AlarmModel {
       'shakeTimes': alarmRecord.shakeTimes,
       'isPedometerEnabled': alarmRecord.isPedometerEnabled,
       'numberOfSteps': alarmRecord.numberOfSteps,
+      'isExerciseChallengeEnabled': alarmRecord.isExerciseChallengeEnabled,
+      'exerciseType': alarmRecord.exerciseType,
+      'exerciseReps': alarmRecord.exerciseReps,
       'snoozeDuration': alarmRecord.snoozeDuration,
       'maxSnoozeCount': alarmRecord.maxSnoozeCount,
       'gradient': alarmRecord.gradient,

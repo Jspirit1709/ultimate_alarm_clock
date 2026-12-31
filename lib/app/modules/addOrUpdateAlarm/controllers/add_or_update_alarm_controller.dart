@@ -98,6 +98,11 @@ class AddOrUpdateAlarmController extends GetxController {
   final RxBool showMotivationalQuote = false.obs;
   final RxBool useScreenActivity = false.obs;
   final RxInt gradient = 0.obs;
+
+  // Exercise Challenge
+  final RxBool isExerciseChallengeEnabled = false.obs;
+  final RxString selectedExercise = 'PUSHUP'.obs;
+  final RxInt exerciseReps = 1.obs;
   final RxDouble selectedGradientDouble = 0.0.obs;
   final RxDouble volMin = 0.0.obs;
   final RxDouble volMax = 10.0.obs;
@@ -796,6 +801,10 @@ class AddOrUpdateAlarmController extends GetxController {
       isPedometerEnabled.value = alarmRecord.value.isPedometerEnabled;
       numberOfSteps.value = alarmRecord.value.numberOfSteps;
 
+      isExerciseChallengeEnabled.value = alarmRecord.value.isExerciseChallengeEnabled;
+      selectedExercise.value = alarmRecord.value.exerciseType;
+      exerciseReps.value = alarmRecord.value.exerciseReps;
+
       isQrEnabled.value = alarmRecord.value.isQrEnabled;
       qrValue.value = alarmRecord.value.qrValue;
       detectedQrValue.value = alarmRecord.value.qrValue;
@@ -1100,6 +1109,9 @@ class AddOrUpdateAlarmController extends GetxController {
       shakeTimes: shakeTimes.value,
       isPedometerEnabled: isPedometerEnabled.value,
       numberOfSteps: numberOfSteps.value,
+      isExerciseChallengeEnabled: isExerciseChallengeEnabled.value,
+      exerciseType: selectedExercise.value,
+      exerciseReps: exerciseReps.value,
       ringtoneName: customRingtoneName.value,
       note: note.value,
       showMotivationalQuote: showMotivationalQuote.value,
@@ -1412,6 +1424,9 @@ class AddOrUpdateAlarmController extends GetxController {
       shakeTimes: shakeTimes.value,
       isPedometerEnabled: isPedometerEnabled.value,
       numberOfSteps: numberOfSteps.value,
+      isExerciseChallengeEnabled: isExerciseChallengeEnabled.value,
+      exerciseType: selectedExercise.value,
+      exerciseReps: exerciseReps.value,
       ringtoneName: customRingtoneName.value,
       activityMonitor: isActivityMonitorenabled.value,
       alarmDate: selectedDate.value.toString().substring(0, 11),

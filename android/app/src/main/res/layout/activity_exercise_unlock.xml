@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/unlockPreview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.ccextractor.ultimate_alarm_clock.warmup.PoseOverlayView
+        android:id="@+id/unlockOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/tvUnlockStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Do 1 push-up to stop alarm"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:shadowColor="#000000"
+            android:shadowRadius="8" />
+
+        <TextView
+            android:id="@+id/tvUnlockCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 / 1"
+            android:textColor="#46ff8a"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:shadowColor="#000000"
+            android:shadowRadius="8" />
+
+        <TextView
+            android:id="@+id/tvUnlockHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Face or side view to camera"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:shadowColor="#000000"
+            android:shadowRadius="8" />
+
+        <ProgressBar
+            android:id="@+id/pbUnlockEmergency"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="200dp"
+            android:layout_height="16dp"
+            android:layout_marginTop="32dp"
+            android:max="150"
+            android:progress="0"
+            android:progressTint="#ffd23f"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/btnUnlockEmergency"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hold for emergency exit (15s)"
+            android:textColor="#ffd23f"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"
+            android:padding="12dp"
+            android:background="?android:attr/selectableItemBackground" />
+
+    </LinearLayout>
+
+</FrameLayout>

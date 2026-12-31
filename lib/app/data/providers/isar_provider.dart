@@ -56,7 +56,7 @@ class IsarDb {
 
     final dir = await getDatabasesPath();
     final dbPath = '$dir/alarms.db';
-    db = await openDatabase(dbPath, version: 1, onCreate: _onCreate);
+    db = await openDatabase(dbPath, version: 2, onCreate: _onCreate, onUpgrade: _onUpgrade);
     return db;
   }
 
@@ -105,6 +105,14 @@ class IsarDb {
     return db;
   }
 
+  void _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute('ALTER TABLE alarms ADD COLUMN isExerciseChallengeEnabled INTEGER NOT NULL DEFAULT 0');
+      await db.execute('ALTER TABLE alarms ADD COLUMN exerciseType TEXT DEFAULT "PUSHUP"');
+      await db.execute('ALTER TABLE alarms ADD COLUMN exerciseReps INTEGER DEFAULT 1');
+    }
+  }
+
   void _onCreate(Database db, int version) async {
     // Create tables for alarms and ringtones (modify column types as needed)
     await db.execute('''
@@ -131,6 +139,9 @@ class IsarDb {
         qrValue TEXT,
         isPedometerEnabled INTEGER NOT NULL DEFAULT 0,
         numberOfSteps INTEGER,
+        isExerciseChallengeEnabled INTEGER NOT NULL DEFAULT 0,
+        exerciseType TEXT DEFAULT 'PUSHUP',
+        exerciseReps INTEGER DEFAULT 1,
         intervalToAlarm INTEGER,
         isActivityEnabled INTEGER NOT NULL DEFAULT 0,
         sharedUserIds TEXT,

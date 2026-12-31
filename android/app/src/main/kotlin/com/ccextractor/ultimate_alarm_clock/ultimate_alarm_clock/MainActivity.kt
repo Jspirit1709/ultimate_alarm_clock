@@ -32,6 +32,7 @@ class MainActivity : FlutterActivity() {
         const val CHANNEL1 = "ulticlock"
         const val CHANNEL2 = "timer"
         const val CHANNEL3 = "system_ringtones"
+        const val CHANNEL4 = "exercise_unlock"
         const val ACTION_START_FLUTTER_APP = "com.ccextractor.ultimate_alarm_clock"
         const val EXTRA_KEY = "alarmRing"
         const val ALARM_TYPE = "isAlarm"
@@ -48,8 +49,9 @@ class MainActivity : FlutterActivity() {
         var intentFilter = IntentFilter()
         intentFilter.addAction("com.ccextractor.ultimate_alarm_clock.START_TIMERNOTIF")
         intentFilter.addAction("com.ccextractor.ultimate_alarm_clock.STOP_TIMERNOTIF")
+        intentFilter.addAction("com.ccextractor.ultimate_alarm_clock.EXERCISE_UNLOCKED")
         context.registerReceiver(TimerNotification(), intentFilter, Context.RECEIVER_EXPORTED)
-        
+
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
     }
 
@@ -59,6 +61,7 @@ class MainActivity : FlutterActivity() {
         var methodChannel1 = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL1)
         var methodChannel2 = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL2)
         var methodChannel3 = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL3)
+        var methodChannel4 = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL4)
 
         val intent = intent
 
@@ -133,6 +136,20 @@ class MainActivity : FlutterActivity() {
                 result.notImplemented()
             }
         }
+
+        methodChannel4.setMethodCallHandler { call, result ->
+            if (call.method == "startExerciseUnlock") {
+                val reps = call.argument<Int>("reps") ?: 1
+                val exercise = call.argument<String>("exercise") ?: "PUSHUP"
+                val intent = com.ccextractor.ultimate_alarm_clock.unlock.ExerciseUnlockActivity.intent(this, reps, exercise)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                startActivity(intent)
+                result.success(null)
+            } else {
+                result.notImplemented()
+            }
+        }
+
         methodChannel1.setMethodCallHandler { call, result ->
             if (call.method == "scheduleAlarm") {
                 println("FLUTTER CALLED SCHEDULE")

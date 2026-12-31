@@ -6,6 +6,7 @@ import 'package:ultimate_alarm_clock/app/utils/constants.dart';
 import 'package:ultimate_alarm_clock/app/utils/utils.dart';
 import 'package:ultimate_alarm_clock/app/data/providers/isar_provider.dart';
 import 'package:ultimate_alarm_clock/app/data/providers/firestore_provider.dart';
+import 'package:ultimate_alarm_clock/exercise_unlock.dart';
 
 import '../controllers/alarm_ring_controller.dart';
 
@@ -219,7 +220,17 @@ class AlarmControlView extends GetView<AlarmControlController> {
                               );
                             }
                           }
-                          if (Utils.isChallengeEnabled(
+                          if (controller.currentlyRingingAlarm.value.isExerciseChallengeEnabled) {
+                            // Start exercise unlock
+                            ExerciseUnlockService.startUnlock(
+                              reps: controller.currentlyRingingAlarm.value.exerciseReps,
+                              exercise: controller.currentlyRingingAlarm.value.exerciseType,
+                            );
+                            Get.offAllNamed(
+                              '/bottom-navigation-bar',
+                              arguments: controller.currentlyRingingAlarm.value,
+                            );
+                          } else if (Utils.isChallengeEnabled(
                             controller.currentlyRingingAlarm.value,
                           )) {
                             Get.toNamed(

@@ -14,6 +14,7 @@ import 'package:ultimate_alarm_clock/app/modules/addOrUpdateAlarm/views/label_ti
 import 'package:ultimate_alarm_clock/app/modules/addOrUpdateAlarm/views/location_activity_tile.dart';
 import 'package:ultimate_alarm_clock/app/modules/addOrUpdateAlarm/views/maths_challenge_tile.dart';
 import 'package:ultimate_alarm_clock/app/modules/addOrUpdateAlarm/views/note.dart';
+import 'package:ultimate_alarm_clock/app/modules/addOrUpdateAlarm/views/exercise_challenge_tile.dart';
 import 'package:ultimate_alarm_clock/app/modules/addOrUpdateAlarm/views/pedometer_challenge_tile.dart';
 import 'package:ultimate_alarm_clock/app/modules/addOrUpdateAlarm/views/qr_bar_code_tile.dart';
 import 'package:ultimate_alarm_clock/app/modules/addOrUpdateAlarm/views/quote_tile.dart';
@@ -953,6 +954,13 @@ class AddOrUpdateAlarmView extends GetView<AddOrUpdateAlarmController> {
                                       PedometerChallenge(
                                         controller: controller,
                                         themeController: themeController,
+                                      ),
+                                      Divider(
+                                        color: themeController
+                                            .primaryDisabledTextColor.value,
+                                      ),
+                                      ExerciseChallengeTile(
+                                        controller: controller,
                                       ),
                                     ],
                                   )
