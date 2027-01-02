@@ -29,7 +29,7 @@ subprojects {
 }
 subprojects {
     afterEvaluate { p ->
-        if (p.name != 'app' && p.hasProperty('android')) {
+        if (p.name == 'pedometer' && p.hasProperty('android')) {
             p.android.compileSdkVersion 34
         }
     }
