@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -17,50 +19,112 @@ Locale? loc;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  tzdata.initializeTimeZones();
-  await Permission.notification.isDenied.then((value) {
-    if (value) {
-      Permission.notification.request();
-    }
-  });
 
-  await Firebase.initializeApp();
+  String? initError;
+  String? initStackTrace;
 
-  await Get.putAsync(() => GetStorageProvider().init());
+  try {
+    tzdata.initializeTimeZones();
+    await Permission.notification.isDenied.then((value) {
+      if (value) {
+        Permission.notification.request();
+      }
+    });
 
-  final storage = Get.find<GetStorageProvider>();
-  loc = await storage.readLocale();
+    await Firebase.initializeApp().timeout(
+      const Duration(seconds: 15),
+      onTimeout: () {
+        throw TimeoutException('Firebase initialization timed out after 15 seconds');
+      },
+    );
 
-  final ThemeController themeController = Get.put(ThemeController());
+    await Get.putAsync(() => GetStorageProvider().init());
 
-  AudioPlayer.global.setAudioContext(
-    const AudioContext(
-      android: AudioContextAndroid(
-        audioMode: AndroidAudioMode.ringtone,
-        contentType: AndroidContentType.music,
-        usageType: AndroidUsageType.alarm,
-        audioFocus: AndroidAudioFocus.gainTransient,
+    final storage = Get.find<GetStorageProvider>();
+    loc = await storage.readLocale();
+
+    final ThemeController themeController = Get.put(ThemeController());
+
+    AudioPlayer.global.setAudioContext(
+      const AudioContext(
+        android: AudioContextAndroid(
+          audioMode: AndroidAudioMode.ringtone,
+          contentType: AndroidContentType.music,
+          usageType: AndroidUsageType.alarm,
+          audioFocus: AndroidAudioFocus.gainTransient,
+        ),
       ),
-    ),
-  );
+    );
 
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(statusBarColor: Colors.transparent),
-  );
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(statusBarColor: Colors.transparent),
+    );
+  } catch (e, stackTrace) {
+    initError = e.toString();
+    initStackTrace = stackTrace.toString();
+    debugPrint('Initialization error: $e');
+    debugPrint('Stack trace: $stackTrace');
+  }
+
   runApp(
-    const UltimateAlarmClockApp(),
+    UltimateAlarmClockApp(initError: initError, initStackTrace: initStackTrace),
   );
 }
 
 
 class UltimateAlarmClockApp extends StatelessWidget {
-  const UltimateAlarmClockApp({super.key});
+  final String? initError;
+  final String? initStackTrace;
+
+  const UltimateAlarmClockApp({
+    super.key,
+    this.initError,
+    this.initStackTrace,
+  });
+
   @override
   Widget build(BuildContext context) {
+    if (initError != null) {
+      return MaterialApp(
+        theme: kLightThemeData,
+        darkTheme: kThemeData,
+        themeMode: ThemeMode.system,
+        home: Scaffold(
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      color: Colors.red,
+                      size: 64,
+                    ),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'Initialization Error',
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 16),
+                    SelectableText(
+                      'Error: $initError\n\nStack trace:\n$initStackTrace',
+                      style: const TextStyle(fontFamily: 'monospace'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     return GetMaterialApp(
       theme: kLightThemeData,
       darkTheme: kThemeData,
@@ -70,7 +134,7 @@ class UltimateAlarmClockApp extends StatelessWidget {
       getPages: AppPages.routes,
       translations: AppTranslations(),
       locale: loc,
-      fallbackLocale: Locale('en', 'US'),
+      fallbackLocale: const Locale('en', 'US'),
       builder: (BuildContext context, Widget? error) {
         ErrorWidget.builder = (FlutterErrorDetails? error) {
           return CustomErrorScreen(errorDetails: error!);
