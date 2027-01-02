@@ -1052,11 +1052,7 @@ class AddOrUpdateAlarmView extends GetView<AddOrUpdateAlarmController> {
                         ),
                         onPressed: () async {
                           Utils.hapticFeedback();
-                          await controller.checkOverlayPermissionAndNavigate();
-
-                          if ((await Permission.systemAlertWindow.isGranted) &&
-                              (await Permission
-                                  .ignoreBatteryOptimizations.isGranted)) {
+                          if (await controller.ensureAlarmPermissions()) {
                             if (!controller.homeController.isProfile.value) {
                               if (controller.userModel.value != null) {
                                 controller.offsetDetails[
@@ -1148,6 +1144,10 @@ class AddOrUpdateAlarmView extends GetView<AddOrUpdateAlarmController> {
                                 isPedometerEnabled:
                                     controller.isPedometerEnabled.value,
                                 numberOfSteps: controller.numberOfSteps.value,
+                                isExerciseChallengeEnabled:
+                                    controller.isExerciseChallengeEnabled.value,
+                                exerciseType: controller.selectedExercise.value,
+                                exerciseReps: controller.exerciseReps.value,
                                 ringtoneName:
                                     controller.customRingtoneName.value,
                                 activityMonitor:
@@ -1187,10 +1187,15 @@ class AddOrUpdateAlarmView extends GetView<AddOrUpdateAlarmController> {
                                   await controller
                                       .updateAlarm(updatedAlarmModel);
                                 }
+                                Get.back();
                               } catch (e) {
                                 debugPrint(e.toString());
+                                Get.snackbar('No se pudo guardar', e.toString(),
+                                    snackPosition: SnackPosition.BOTTOM,
+                                    duration: const Duration(seconds: 10));
                               }
                             } else {
+                              Get.back();
                               controller.createProfile();
                             }
                           }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -96,12 +98,27 @@ class SplashScreenController extends GetxController {
   //   return false;
   // }
 
+  String? dbError;
+  String? dbStackTrace;
+
   @override
   void onInit() async {
     super.onInit();
-    
-    await IsarDb.fixMaxSnoozeCountInAlarms();
-    
+
+    try {
+      await IsarDb.fixMaxSnoozeCountInAlarms().timeout(
+        const Duration(seconds: 10),
+        onTimeout: () {
+          throw TimeoutException('Database operation timed out after 10 seconds');
+        },
+      );
+    } catch (e, stackTrace) {
+      dbError = e.toString();
+      dbStackTrace = stackTrace.toString();
+      debugPrint('Database error: $e');
+      debugPrint('Stack trace: $stackTrace');
+    }
+
     currentlyRingingAlarm.value = homeController.genFakeAlarmModel();
     alarmChannel.setMethodCallHandler((call) async {
       if (call.method == 'appStartup') {
@@ -184,6 +201,29 @@ class SplashScreenController extends GetxController {
     Future.delayed(const Duration(seconds: 0), () {
       if (shouldNavigate == true) {
         Get.offNamed('/bottom-navigation-bar');
+
+        // Show error dialog if database operation failed
+        if (dbError != null) {
+          Future.delayed(const Duration(milliseconds: 500), () {
+            Get.dialog(
+              AlertDialog(
+                title: const Text('Database Error'),
+                content: SingleChildScrollView(
+                  child: SelectableText(
+                    'Error: $dbError\n\nStack trace:\n$dbStackTrace',
+                  ),
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Get.back(),
+                    child: const Text('OK'),
+                  ),
+                ],
+              ),
+              barrierDismissible: false,
+            );
+          });
+        }
       }
     });
   }

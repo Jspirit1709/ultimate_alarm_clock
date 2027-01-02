@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.AlarmManager
 import android.app.NotificationManager
+import android.app.admin.DevicePolicyManager
+import android.content.ComponentName
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -53,6 +55,23 @@ class MainActivity : FlutterActivity() {
         context.registerReceiver(TimerNotification(), intentFilter, Context.RECEIVER_EXPORTED)
 
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        // No pedirlo cuando la app se abre porque está sonando la alarma
+        if (savedInstanceState == null && intent?.hasExtra("isAlarm") != true) {
+            requestDeviceAdmin()
+        }
+    }
+
+    private fun requestDeviceAdmin() {
+        val manager = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        val admin = ComponentName(this, AdminReceiver::class.java)
+        if (manager.isAdminActive(admin)) return
+        startActivity(Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+            putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin)
+            putExtra(
+                DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                "Evita que la app se fuerce a detener o se desinstale por error."
+            )
+        })
     }
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {

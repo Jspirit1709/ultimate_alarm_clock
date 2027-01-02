@@ -134,11 +134,19 @@ class HomeController extends GetxController {
     firestoreStreamAlarms = FirestoreDb.getAlarms(userModel.value);
     isarStreamAlarms = IsarDb.getAlarms(selectedProfile.value);
     sharedAlarmsStream = FirestoreDb.getSharedAlarms(userModel.value);
+    // Sin sesión no se consulta la nube. Con sesión, las alarmas del teléfono
+    // se muestran sin esperar la respuesta (ni un error) de Firestore.
+    final Stream<List<DocumentSnapshot>> remoteAlarms = userModel.value == null
+        ? Stream.value(<DocumentSnapshot>[])
+        : firestoreStreamAlarms!
+            .map<List<DocumentSnapshot>>((snapshot) => snapshot.docs)
+            .onErrorReturn(<DocumentSnapshot>[])
+            .startWith(<DocumentSnapshot>[]);
+
     Stream<List<AlarmModel>> streamAlarms = rx.Rx.combineLatest2(
-      firestoreStreamAlarms!,
+      remoteAlarms,
       isarStreamAlarms!,
-      (firestoreData, isarData) {
-        List<DocumentSnapshot> firestoreDocuments = firestoreData.docs;
+      (List<DocumentSnapshot> firestoreDocuments, isarData) {
         latestFirestoreAlarms = firestoreDocuments.map((doc) {
           return AlarmModel.fromDocumentSnapshot(
             documentSnapshot: doc,
@@ -753,6 +761,9 @@ class HomeController extends GetxController {
         shakeTimes: profileModel.value.shakeTimes,
         isPedometerEnabled: profileModel.value.isPedometerEnabled,
         numberOfSteps: profileModel.value.numberOfSteps,
+        isExerciseChallengeEnabled: profileModel.value.isExerciseChallengeEnabled,
+        exerciseType: profileModel.value.exerciseType,
+        exerciseReps: profileModel.value.exerciseReps,
         days: profileModel.value.days,
         weatherTypes: profileModel.value.weatherTypes,
         isWeatherEnabled: profileModel.value.isWeatherEnabled,

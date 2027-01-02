@@ -490,7 +490,7 @@ class ExerciseUnlockActivity : AppCompatActivity() {
             ExerciseCounter.ExerciseType.JACK -> {
                 val down = 1.7f
                 val up = 1.1f
-                ((down - currentSpread) / (down - up)).coerceIn(0f, 1f)
+                ((down - spread) / (down - up)).coerceIn(0f, 1f)
             }
             ExerciseCounter.ExerciseType.PLANK -> 0f
         }
