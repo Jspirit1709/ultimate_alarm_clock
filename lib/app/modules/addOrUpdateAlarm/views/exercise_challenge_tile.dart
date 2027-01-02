@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:ultimate_alarm_clock/app/modules/addOrUpdateAlarm/controllers/add_or_update_alarm_controller.dart';
 import 'package:ultimate_alarm_clock/app/utils/constants.dart';
 
@@ -15,10 +16,25 @@ class ExerciseChallengeTile extends StatelessWidget {
         title: Text('Exercise Challenge'.tr),
         subtitle: Text('exerciseDescription'.tr),
         value: controller.isExerciseChallengeEnabled.value,
-        onChanged: (value) {
-          controller.isExerciseChallengeEnabled.value = value;
+        onChanged: (value) async {
           if (value) {
-            _showExerciseSettingsDialog(context);
+            // Pedir permiso de cámara antes de activar el reto
+            final status = await Permission.camera.request();
+            if (status.isGranted) {
+              controller.isExerciseChallengeEnabled.value = value;
+              _showExerciseSettingsDialog(context);
+            } else {
+              // Dejar desactivado y mostrar aviso
+              controller.isExerciseChallengeEnabled.value = false;
+              Get.snackbar(
+                'Permiso de cámara necesario',
+                'El reto de ejercicio requiere acceso a la cámara.',
+                snackPosition: SnackPosition.BOTTOM,
+                duration: const Duration(seconds: 5),
+              );
+            }
+          } else {
+            controller.isExerciseChallengeEnabled.value = value;
           }
         },
       ),
