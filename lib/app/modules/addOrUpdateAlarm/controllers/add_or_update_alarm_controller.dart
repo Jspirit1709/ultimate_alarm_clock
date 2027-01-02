@@ -200,86 +200,27 @@ class AddOrUpdateAlarmController extends GetxController {
     }
   }
 
-  checkOverlayPermissionAndNavigate() async {
-    if (!(await Permission.systemAlertWindow.isGranted) &&
-        !(await Permission.ignoreBatteryOptimizations.isGranted)) {
-      Get.defaultDialog(
-        backgroundColor: themeController.secondaryBackgroundColor.value,
-        title: 'Permission Required',
-        titleStyle: TextStyle(
-          color: themeController.primaryTextColor.value,
-        ),
-        contentPadding:
-            const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-        titlePadding: const EdgeInsets.only(top: 30, right: 40),
-        content: const Text(
-          'This app requires permission to draw overlays,send notifications'
-          ' and Ignore batter optimization.',
-        ),
-        actions: [
-          TextButton(
-            style: TextButton.styleFrom(
-              backgroundColor: kprimaryColor,
-            ),
-            child: const Text('Cancel', style: TextStyle(color: Colors.black)),
-            onPressed: () {
-              Get.back();
-            },
-          ),
-          const SizedBox(
-            width: 10,
-          ),
-          TextButton(
-            style: TextButton.styleFrom(
-              backgroundColor: kprimaryColor,
-            ),
-            child: const Text(
-              'Grant Permission',
-              style: TextStyle(color: Colors.black),
-            ),
-            onPressed: () async {
-              Get.back();
-
-              if (Platform.isAndroid) {
-                // Request overlay permission
-                if (!(await Permission.systemAlertWindow.isGranted)) {
-                  final status = await Permission.systemAlertWindow.request();
-                  if (!status.isGranted) {
-                    debugPrint('SYSTEM_ALERT_WINDOW permission denied!');
-                    return;
-                  }
-                }
-
-                if (!(await Permission.ignoreBatteryOptimizations.isGranted)) {
-                  bool requested = await Permission.ignoreBatteryOptimizations
-                      .request()
-                      .isGranted;
-                  if (!requested) {
-                    debugPrint(
-                      'IGNORE_BATTERY_OPTIMIZATION permission denied!',
-                    );
-                    return;
-                  }
-                }
-              }
-
-              // Request notification permission
-              if (!await Permission.notification.isGranted) {
-                final status = await Permission.notification.request();
-                if (status != PermissionStatus.granted) {
-                  debugPrint('Notification permission denied!');
-                  return;
-                }
-              }
-
-              Get.back();
-            },
-          ),
-        ],
-      );
-    } else {
-      Get.back();
+  /// Pide los permisos que falten. Devuelve true solo si se puede guardar.
+  Future<bool> ensureAlarmPermissions() async {
+    if (!await Permission.notification.isGranted) {
+      await Permission.notification.request();
     }
+    if (!await Permission.systemAlertWindow.isGranted) {
+      await Permission.systemAlertWindow.request();
+    }
+    if (!await Permission.ignoreBatteryOptimizations.isGranted) {
+      await Permission.ignoreBatteryOptimizations.request();
+    }
+    final granted = await Permission.systemAlertWindow.isGranted &&
+        await Permission.ignoreBatteryOptimizations.isGranted;
+    if (!granted) {
+      Get.snackbar(
+        'Faltan permisos',
+        'Permite "mostrar sobre otras apps" y "batería sin restricciones" para guardar la alarma.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    }
+    return granted;
   }
 
   void checkUnsavedChangesAndNavigate(BuildContext context) {
